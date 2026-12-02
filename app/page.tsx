@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Home, DollarSign, Calendar, Camera, Menu } from 'lucide-react';
+import Link from 'next/link';
+import { Home, DollarSign, Calendar, Camera, Menu, BookOpen } from 'lucide-react';
 
 interface Obra {
   id: number;
@@ -110,13 +111,17 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Bottom Navigation (placeholder) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4">
+      {/* Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 z-20">
         <div className="flex justify-around">
-          <button className="flex flex-col items-center text-primary-600">
+          <Link href="/" className="flex flex-col items-center text-emerald-700">
             <Home className="w-6 h-6" />
-            <span className="text-xs mt-1">Obras</span>
-          </button>
+            <span className="text-xs mt-1 font-semibold">Obras</span>
+          </Link>
+          <Link href="/biblioteca" className="flex flex-col items-center text-gray-400 hover:text-emerald-700 transition-colors">
+            <BookOpen className="w-6 h-6" />
+            <span className="text-xs mt-1">Biblioteca</span>
+          </Link>
           <button className="flex flex-col items-center text-gray-400">
             <DollarSign className="w-6 h-6" />
             <span className="text-xs mt-1">Custos</span>
@@ -125,12 +130,8 @@ export default function Dashboard() {
             <Calendar className="w-6 h-6" />
             <span className="text-xs mt-1">Cronograma</span>
           </button>
-          <button className="flex flex-col items-center text-gray-400">
-            <Camera className="w-6 h-6" />
-            <span className="text-xs mt-1">Fotos</span>
-          </button>
         </div>
-      </div>
+      </nav>
     </div>
   );
 }
